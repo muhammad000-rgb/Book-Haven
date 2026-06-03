@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Haven - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <img src="logo/logo.png" alt="Book Haven Logo" style="width: 60px; height: 60px; object-fit: contain; border-radius: 10px;">
+            <h2 style="margin-top: 10px;">Book Haven</h2>
+        </div>
+        <a href="index.html">🏠 Home</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="cart.html">🛒 Cart</a>
+        <a href="books.html">📖 All Books</a>
+        <a href="login.html" id="authLink">🔑 Login</a>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <input id="searchInput" onkeyup="searchBooks()" placeholder="🔍 Search books by name or author...">
+            <div class="topbar-actions">
+                <button onclick="toggleDarkMode()">🌙 Dark</button>
+                <a href="cart.html" class="cart-badge">
+                    🛒 Cart <span id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+
+        <h2 style="margin-bottom: 20px;">📚 Featured Books</h2>
+        <div class="grid" id="booksGrid"></div>
+    </main>
+</div>
+
+<script src="js/script.js"></script>
+<script src="js/auth.js"></script>
+
+<script>
+    // Update auth link based on login status
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    const authLink = document.getElementById("authLink");
+    if (currentUser && authLink) {
+        authLink.innerHTML = `👤 ${currentUser.name}`;
+        authLink.href = "#";
+        authLink.onclick = (e) => {
+            e.preventDefault();
+            logout();
+        };
+    }
+</script>
+</body>
+</html>

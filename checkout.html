@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - Book Haven</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <img src="logo/logo.png" alt="Book Haven Logo" style="width: 60px; height: 60px; object-fit: contain; border-radius: 10px;">
+            <h2 style="margin-top: 10px;">Book Haven</h2>
+        </div>
+        <a href="index.html">🏠 Home</a>
+        <a href="cart.html">← Back to Cart</a>
+    </aside>
+
+    <main class="main">
+        <div class="form-container" style="max-width: 500px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="logo/logo.png" alt="Book Haven" style="width: 60px; height: 60px; object-fit: contain;">
+            </div>
+            <h2>Checkout</h2>
+            <input type="text" id="checkoutName" placeholder="Full Name" required>
+            <input type="text" id="checkoutAddress" placeholder="Delivery Address" required>
+            <input type="tel" id="checkoutPhone" placeholder="Phone Number" required>
+            <button onclick="placeOrder()">Place Order</button>
+        </div>
+    </main>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

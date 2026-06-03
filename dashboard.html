@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Book Haven</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <img src="logo/logo.png" alt="Book Haven Logo" style="width: 60px; height: 60px; object-fit: contain; border-radius: 10px;">
+            <h2 style="margin-top: 10px;">Book Haven</h2>
+        </div>
+        <a href="index.html">🏠 Home</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="cart.html">🛒 Cart</a>
+        <a href="books.html">📖 All Books</a>
+    </aside>
+
+    <main class="main">
+        <h2>📊 Your Dashboard</h2>
+        <div id="stats"></div>
+        
+        <div style="margin-top: 30px;">
+            <h3>Recent Orders</h3>
+            <div id="recentOrders"></div>
+        </div>
+    </main>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+    function loadDashboardExtended() {
+        const orders = JSON.parse(localStorage.getItem("orders")) || [];
+        const recentDiv = document.getElementById("recentOrders");
+        
+        if (orders.length === 0) {
+            recentDiv.innerHTML = "<p>No orders yet. Start shopping!</p>";
+            return;
+        }
+        
+        recentDiv.innerHTML = orders.slice(-5).reverse().map(order => `
+            <div class="card" style="margin-bottom: 15px;">
+                <div class="card-content">
+                    <p><strong>Order #${order.id}</strong> - ${order.date}</p>
+                    <p>Items: ${order.items.length} | Total: ₹${order.total}</p>
+                    <p>Shipping to: ${order.shipping.name}</p>
+                </div>
+            </div>
+        `).join("");
+    }
+    
+    loadDashboardExtended();
+</script>
+</body>
+</html>
